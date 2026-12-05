@@ -190,8 +190,8 @@ export function executeTerminalCommand({
         .filter((item) => item.type === "user")
         .map((item, index) => (
           <Typography key={item.id} variant="body2">
-            {index + 1}. [{new Date(item.timestamp ?? item.id).toLocaleString()}]{" "}
-            {item.content}
+            {index + 1}. [{new Date(item.timestamp ?? item.id).toLocaleString()}
+            ] {item.content}
           </Typography>
         ));
       nextHistory.push({
@@ -252,7 +252,7 @@ export function executeTerminalCommand({
         id: Date.now() + 1,
         type: "error",
         content: (
-          <Typography sx={{ color: "#ff7b72" }}>
+          <Typography component="span" sx={{ color: "#ff7b72" }}>
             <Trans
               i18nKey="terminal.errors.command_not_found"
               values={{ cmd }}
