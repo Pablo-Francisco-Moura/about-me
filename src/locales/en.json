@@ -3,17 +3,19 @@
     "message": "This portfolio is under development. More updates coming soon!"
   },
   "description": {
-    "welcome": "Welcome to my portfolio!",
     "role": "Full Stack Developer",
     "intro": "Here you can find my main skills, projects, and ways to contact me."
   },
+  "theme": {
+    "toggle": "Toggle color theme"
+  },
+  "navigation": {
+    "sections": "Portfolio sections",
+    "contacts": "Contact"
+  },
   "skills": {
     "title": "Skills",
-    "close": "Close",
-    "description": "My technical skills and expertise.",
-    "the_website_of": "The website of",
-    "cannot_displayed": "it cannot be displayed here for security reasons.",
-    "open_in_new_tab": "Open in new tab"
+    "description": "My technical skills and expertise."
   },
   "projects": {
     "title": "Projects",
@@ -22,6 +24,7 @@
   "project": {
     "share": "Share",
     "link_copied": "Link copied!",
+    "copy_failed": "Couldn't copy the link. Use Open to access the project.",
     "open": "Open",
     "share_info": "Click to copy the link",
     "open_info": "Click to access the project"

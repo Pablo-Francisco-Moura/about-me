@@ -17,12 +17,19 @@ interface Props {
 export function Project({ project }: Props) {
   const { t } = useTranslation();
 
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"success" | "error" | null>(
+    null,
+  );
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(project.link);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(project.link);
+      setCopyStatus("success");
+    } catch {
+      setCopyStatus("error");
+    }
+
+    window.setTimeout(() => setCopyStatus(null), 2000);
   };
 
   return (
@@ -32,22 +39,47 @@ export function Project({ project }: Props) {
       }}
     >
       <CardActionArea
+        component="a"
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
         style={{
           display: "flex",
           padding: "40px",
           flexDirection: "column",
         }}
-        onClick={() => window.open(project.link, "_blank")}
       >
-        <CardMedia
-          alt={t(project.title)}
-          width="140"
-          image={project.image}
-          height="140"
-          component="img"
-        />
+        {project.video ? (
+          <video
+            width="140"
+            height="140"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={t(project.title)}
+            style={{
+              width: "140px",
+              height: "140px",
+              display: "block",
+              objectFit: "cover",
+              borderRadius: "4px",
+            }}
+          >
+            <source src={project.video} type="video/mp4" />
+          </video>
+        ) : (
+          <CardMedia
+            alt={t(project.title)}
+            width="140"
+            image={project.image}
+            height="140"
+            component="img"
+          />
+        )}
         <CardContent>
-          <Typography gutterBottom variant="h5" component="div">
+          <Typography gutterBottom variant="h5" component="h3">
             {t(project.title)}
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -66,10 +98,10 @@ export function Project({ project }: Props) {
             <Button size="small" color="primary" onClick={handleCopy}>
               {t("project.share")}
             </Button>
-            {copied && (
+            {copyStatus && (
               <Typography
                 variant="caption"
-                color="success.main"
+                color={copyStatus === "success" ? "success.main" : "error.main"}
                 sx={{
                   textAlign: "center",
                   ml: "8px",
@@ -77,7 +109,11 @@ export function Project({ project }: Props) {
                   position: "absolute",
                 }}
               >
-                {t("project.link_copied")}
+                {t(
+                  copyStatus === "success"
+                    ? "project.link_copied"
+                    : "project.copy_failed",
+                )}
               </Typography>
             )}
           </div>
@@ -85,9 +121,12 @@ export function Project({ project }: Props) {
 
         <Tooltip title={t("project.open_info")} arrow>
           <Button
+            component="a"
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
             size="small"
             color="primary"
-            onClick={() => window.open(project.link, "_blank")}
           >
             {t("project.open")}
           </Button>

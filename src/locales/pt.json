@@ -3,17 +3,19 @@
     "message": "Este é um portfólio em desenvolvimento. Logo teremos mais novidades!"
   },
   "description": {
-    "welcome": "Bem-vindo ao meu portfólio!",
     "role": "Desenvolvedor Full Stack",
     "intro": "Aqui você encontra minhas principais habilidades, projetos e formas de contato."
   },
+  "theme": {
+    "toggle": "Alternar tema de cores"
+  },
+  "navigation": {
+    "sections": "Seções do portfólio",
+    "contacts": "Contato"
+  },
   "skills": {
     "title": "Habilidades",
-    "close": "Fechar",
-    "description": "Minhas habilidades técnicas e experiência.",
-    "the_website_of": "O site do",
-    "cannot_displayed": "não pode ser exibido aqui por questões de segurança.",
-    "open_in_new_tab": "Abrir em nova aba"
+    "description": "Minhas habilidades técnicas e experiência."
   },
   "projects": {
     "title": "Projetos",
@@ -22,6 +24,7 @@
   "project": {
     "share": "Compartilhar",
     "link_copied": "Link copiado!",
+    "copy_failed": "Não foi possível copiar o link. Use Abrir para acessar o projeto.",
     "open": "Abrir",
     "share_info": "Clique para copiar o link",
     "open_info": "Clique para acessar o projeto"

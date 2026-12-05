@@ -103,10 +103,11 @@ export function Header({ hidden }: Props) {
     <motion.header
       className="header"
       animate={{
-        y: hidden ? -240 : 0,
+        y: hidden ? -363 : 0,
         opacity: hidden ? 0 : 1,
       }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
+      style={{ pointerEvents: hidden ? "none" : "auto" }}
       onWheel={(event) => {
         event.stopPropagation();
         event.currentTarget.closest("#main-layout")?.scrollBy({

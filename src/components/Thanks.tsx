@@ -6,6 +6,7 @@ export function Thanks() {
 
   return (
     <Typography
+      component="p"
       sx={{
         mt: "auto",
         position: "relative",

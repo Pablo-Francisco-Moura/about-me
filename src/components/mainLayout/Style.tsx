@@ -77,11 +77,11 @@ export function Style() {
             }
 
             .header-background .slick-list {
-                cursor: grab;
+                cursor: default;
             }
 
             .header-background .slick-list.slick-initialized:hover {
-                cursor: grab;
+                cursor: default;
             }
 
             .header-background .slick-list.slick-dragging,
@@ -214,6 +214,10 @@ export function Style() {
                 flex-direction: column;
             }
 
+            .content section[id] {
+                scroll-margin-top: 24px;
+            }
+
             .hero {
                 height: 250px;
                 display: flex;
@@ -250,6 +254,23 @@ export function Style() {
 
                 nav a {
                     font-size: 13px;
+                }
+
+                .section-navigation a {
+                    padding: 8px 7px !important;
+                    font-size: 12px !important;
+                }
+            }
+
+            @media (max-width: 360px) {
+                .section-navigation {
+                    gap: 2px !important;
+                    min-width: 288px !important;
+                }
+
+                .section-navigation a {
+                    padding: 7px 5px !important;
+                    font-size: 11px !important;
                 }
             }
 

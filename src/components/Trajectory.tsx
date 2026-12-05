@@ -41,7 +41,7 @@ export function Trajectory() {
             backgroundColor: theme.palette.background.b2,
           }}
         >
-          <Typography variant="h5" gutterBottom>
+          <Typography component="h3" variant="h5" gutterBottom>
             {t("trajectory.summary.title")}
           </Typography>
           <Typography sx={{ lineHeight: 1.8 }}>
@@ -57,7 +57,7 @@ export function Trajectory() {
             backgroundColor: theme.palette.background.b2,
           }}
         >
-          <Typography variant="h5" gutterBottom>
+          <Typography component="h3" variant="h5" gutterBottom>
             {t("trajectory.courses.title")}
           </Typography>
           <Box sx={{ display: "grid", gap: 2, p: 1 }}>
@@ -93,7 +93,7 @@ export function Trajectory() {
             backgroundColor: theme.palette.background.b2,
           }}
         >
-          <Typography variant="h5" gutterBottom>
+          <Typography component="h3" variant="h5" gutterBottom>
             {t("trajectory.experience.title")}
           </Typography>
           <Box sx={{ display: "grid", gap: 2.5, p: 1 }}>
@@ -107,7 +107,7 @@ export function Trajectory() {
                   backgroundColor: theme.palette.background.b3,
                 }}
               >
-                <Typography variant="h6">
+                <Typography component="h4" variant="h6">
                   {t(`trajectory.experience.${key}.role`)}
                 </Typography>
                 <Typography
