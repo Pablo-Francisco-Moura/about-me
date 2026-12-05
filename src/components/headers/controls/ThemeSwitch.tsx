@@ -2,9 +2,11 @@ import { styled } from "@mui/material/styles";
 import { useMemo } from "react";
 import { usePreferencesStore } from "../../../store/storePreferences.ts";
 import { FormControlLabel, Switch } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export function ThemeSwitch() {
   const { mode, setMode } = usePreferencesStore();
+  const { t } = useTranslation();
 
   const StyleThemeSwitch = useMemo(
     () =>
@@ -83,6 +85,7 @@ export function ThemeSwitch() {
       control={
         <StyleThemeSwitch
           checked={mode === "dark"}
+          slotProps={{ input: { "aria-label": t("theme.toggle") } }}
           onChange={() => setMode(mode === "light" ? "dark" : "light")}
         />
       }

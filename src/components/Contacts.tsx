@@ -22,6 +22,7 @@ export function Contacts({ isMobile }: Props) {
 
   return (
     <section
+      id="contacts"
       style={{
         gap: 8,
         display: "flex",
@@ -31,47 +32,55 @@ export function Contacts({ isMobile }: Props) {
         justifyContent: "center",
       }}
     >
-      {CONTACTS.map((contact, index) => (
-        <Tooltip
-          key={`${index}-${contact.name}`}
-          title={t(`${contact.tooltip}`)}
-          arrow
-        >
-          <Box
-            sx={{
-              width: `${isMobile ? 60 : 80}px`,
-              height: `${isMobile ? 60 : 80}px`,
-              border: "1px solid #646cff",
-              cursor: "pointer",
-              display: "flex",
-              padding: "12px",
-              alignItems: "center",
-              borderRadius: "12px",
-              flexDirection: "column",
-              justifyContent: "center",
-              ":hover": {
-                backgroundColor: "#646cff",
-              },
-              transition: "background-color 1s",
-            }}
-            onClick={() => {
-              window.open(contact.link, "_blank");
-            }}
+      {CONTACTS.map((contact, index) => {
+        const opensInNewTab = contact.link.startsWith("http");
+
+        return (
+          <Tooltip
+            key={`${index}-${contact.name}`}
+            title={t(contact.tooltip)}
+            arrow
           >
-            <img
-              src={getContactImage(contact, mode)}
-              alt={contact.name}
-              style={{
-                width: "40px",
-                height: "40px",
+            <Box
+              component="a"
+              href={contact.link}
+              target={opensInNewTab ? "_blank" : undefined}
+              rel={opensInNewTab ? "noopener noreferrer" : undefined}
+              aria-label={t(contact.tooltip)}
+              sx={{
+                width: `${isMobile ? 60 : 80}px`,
+                height: `${isMobile ? 60 : 80}px`,
+                border: "1px solid #646cff",
+                cursor: "pointer",
+                display: "flex",
+                padding: "12px",
+                alignItems: "center",
+                borderRadius: "12px",
+                color: "inherit",
+                flexDirection: "column",
+                justifyContent: "center",
+                textDecoration: "none",
+                ":hover": {
+                  backgroundColor: "#646cff",
+                },
+                transition: "background-color 1s",
               }}
-            />
-            <Typography fontSize={isMobile ? 10 : 14}>
-              {contact.name}
-            </Typography>
-          </Box>
-        </Tooltip>
-      ))}
+            >
+              <img
+                src={getContactImage(contact, mode)}
+                alt=""
+                style={{
+                  width: "40px",
+                  height: "40px",
+                }}
+              />
+              <Typography fontSize={isMobile ? 10 : 14}>
+                {contact.name}
+              </Typography>
+            </Box>
+          </Tooltip>
+        );
+      })}
     </section>
   );
 }
