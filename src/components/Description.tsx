@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import Typography from "@mui/material/Typography";
 
 export function Description() {
   const { t } = useTranslation();
@@ -11,8 +12,15 @@ export function Description() {
         textAlign: "center",
       }}
     >
-      <p>{t("description.welcome")}</p>
-      <p>{t("description.intro")}</p>
+      <Typography component="h1" variant="h4" sx={{ mb: 0.5 }}>
+        Pablo Francisco Moura
+      </Typography>
+      <Typography component="p" variant="subtitle1">
+        {t("description.role")}
+      </Typography>
+      <Typography component="p" variant="body2">
+        {t("description.intro")}
+      </Typography>
     </section>
   );
 }
