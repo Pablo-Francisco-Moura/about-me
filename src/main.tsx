@@ -1,33 +1,10 @@
 import { createRoot } from "react-dom/client";
-import { I18nextProvider } from "react-i18next";
-import { usePreferencesStore } from "./store/storePreferences";
-import { StrictMode, useMemo } from "react";
-import { lightTheme, darkTheme } from "./theme";
-import { CssBaseline, ThemeProvider } from "@mui/material";
-import App from "./App.tsx";
-import i18n from "./settings/i18n.ts";
+import { StrictMode } from "react";
+import AppRoot from "./AppRoot.tsx";
 import "./settings/i18n.ts";
-
-function Main() {
-  const { mode } = usePreferencesStore();
-
-  const theme = useMemo(
-    () => (mode === "dark" ? darkTheme : lightTheme),
-    [mode],
-  );
-
-  return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <I18nextProvider i18n={i18n}>
-        <App />
-      </I18nextProvider>
-    </ThemeProvider>
-  );
-}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Main />
+    <AppRoot />
   </StrictMode>,
 );
