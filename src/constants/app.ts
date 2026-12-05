@@ -17,6 +17,7 @@ import linkedInImage from "../assets/contacts/linkedin.png";
 import miniKanbanImage from "../assets/projects/miniKanban.png";
 import gitHubWhiteImage from "../assets/contacts/gitHubWhite.png";
 import taskManagerImage from "../assets/projects/taskManager.png";
+import taskManagerDemo from "../assets/projects/demos/task-manager-demo.mp4";
 import myGuidelinesImage from "../assets/projects/myGuidelines.png";
 import financeManagerImage from "../assets/projects/financeManager.png";
 
@@ -135,6 +136,7 @@ export const PROJECTS: TypeProject[] = [
     link: "https://task-manager-pablo-moura.vercel.app/",
     title: "task_manager.title",
     image: taskManagerImage,
+    video: taskManagerDemo,
     description: "task_manager.description",
   },
   {

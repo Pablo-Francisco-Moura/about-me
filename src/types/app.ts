@@ -11,6 +11,7 @@ export type TypeProject = {
   title: string;
   link: string;
   image?: string;
+  video?: string;
   description: string;
 };
 
