@@ -28,9 +28,7 @@ export type TypeMode = "light" | "dark";
 
 export type TypeSkill = {
   name: string;
-  link: string;
   image: string;
-  blocked: boolean;
 };
 
 export type TypeBanner = string;

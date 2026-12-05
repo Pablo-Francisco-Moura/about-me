@@ -1,85 +1,95 @@
 import { SKILLS } from "../../constants/app";
+import { useTheme } from "@mui/material";
 import { Subtitle } from "../Subtitle";
-import { useState } from "react";
-import { SkillSideBar } from "./SkillSideBar";
 import { useTranslation } from "react-i18next";
-import { Button, useTheme } from "@mui/material";
-import type { TypeSkill } from "../../types/app";
 
 export function Skills() {
   const theme = useTheme();
   const { t } = useTranslation();
-
-  const [sideBarSkill, setSideBarSkill] = useState<TypeSkill>();
-
-  const handleSideBarSkill = (skill: TypeSkill) => {
-    if (skill === sideBarSkill) {
-      handleCloseSideBar();
-    } else {
-      setSideBarSkill(skill);
-    }
-  };
-
-  const handleCloseSideBar = () => {
-    setSideBarSkill(undefined);
-  };
+  const skills = SKILLS.map((skill) => (
+    <li className="skills-marquee__item" key={skill.name}>
+      <img src={skill.image} alt="" />
+      <span>{skill.name}</span>
+    </li>
+  ));
 
   return (
-    <>
-      {sideBarSkill && (
-        <SkillSideBar skill={sideBarSkill} onClose={handleCloseSideBar} />
-      )}
-      <section
-        style={{
-          margin: "auto 20px auto 25px",
-          border: `1px solid ${theme.palette.divider}`,
-          padding: "12px",
-          maxWidth: "1000px",
-          borderRadius: "10px",
-          backgroundColor: theme.palette.background.b1,
-        }}
-      >
-        <Subtitle
-          subtitle={t("skills.title")}
-          description={t("skills.description")}
-        />
-        <ul
-          style={{
-            gap: 12,
-            display: "flex",
-            padding: 0,
-            flexWrap: "wrap",
-            listStyle: "none",
-          }}
-        >
-          {SKILLS.map((skill, index) => (
-            <Button
-              key={`${index}-${skill.name}`}
-              size="small"
-              color="primary"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                fontWeight: 500,
-                borderRadius: 8,
-                textTransform: "none",
-              }}
-              variant="outlined"
-              onClick={() => handleSideBarSkill(skill)}
-            >
-              <img
-                src={skill.image}
-                alt={skill.name}
-                style={{
-                  width: "40px",
-                  height: "40px",
-                }}
-              />
-              {skill.name}
-            </Button>
-          ))}
-        </ul>
-      </section>
-    </>
+    <section
+      style={{
+        margin: "auto 20px auto 25px",
+        border: `1px solid ${theme.palette.divider}`,
+        padding: "12px",
+        maxWidth: "1000px",
+        borderRadius: "10px",
+        backgroundColor: theme.palette.background.b1,
+      }}
+    >
+      <Subtitle
+        subtitle={t("skills.title")}
+        description={t("skills.description")}
+      />
+      <div className="skills-marquee">
+        <div className="skills-marquee__track">
+          <ul className="skills-marquee__list" aria-label={t("skills.title")}>
+            {skills}
+          </ul>
+          <ul className="skills-marquee__list" aria-hidden="true">
+            {skills}
+          </ul>
+        </div>
+      </div>
+      <style>{`
+        @keyframes skills-marquee {
+          to { transform: translateX(-50%); }
+        }
+
+        .skills-marquee {
+          width: 100%;
+          overflow: hidden;
+          mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+        }
+
+        .skills-marquee__track {
+          display: flex;
+          width: max-content;
+          animation: skills-marquee 36s linear infinite;
+        }
+
+        .skills-marquee__list {
+          display: flex;
+          flex: 0 0 auto;
+          align-items: center;
+          margin: 0;
+          padding: 12px 0;
+          list-style: none;
+        }
+
+        .skills-marquee__item {
+          display: flex;
+          flex: 0 0 auto;
+          align-items: center;
+          gap: 10px;
+          padding: 0 20px;
+          border-right: 1px solid rgba(127, 127, 127, 0.35);
+          white-space: nowrap;
+        }
+
+        .skills-marquee__item img {
+          width: 30px;
+          height: 30px;
+          object-fit: contain;
+        }
+
+        .skills-marquee:hover .skills-marquee__track {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .skills-marquee__track {
+            animation: none;
+          }
+        }
+      `}</style>
+    </section>
   );
 }
