@@ -15,11 +15,14 @@ export function Skills() {
 
   return (
     <section
+      id="skills"
       style={{
+        width: "calc(100% - 45px)",
         margin: "auto 20px auto 25px",
         border: `1px solid ${theme.palette.divider}`,
         padding: "12px",
         maxWidth: "1000px",
+        boxSizing: "border-box",
         borderRadius: "10px",
         backgroundColor: theme.palette.background.b1,
       }}
