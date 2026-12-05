@@ -5,9 +5,9 @@ import type {
   TypeProject,
   TypeLanguage,
 } from "../types/app";
-import banner from "../assets/banner/banner.png";
+import banner from "../assets/banner/banner.webp";
 import banner2 from "../assets/banner/banner2.jpeg";
-import banner3 from "../assets/banner/banner3.png";
+import banner3 from "../assets/banner/banner3.webp";
 import brImage from "../assets/language/flag-br.svg";
 import usImage from "../assets/language/flag-us.svg";
 import gmailImage from "../assets/contacts/gmail.png";
