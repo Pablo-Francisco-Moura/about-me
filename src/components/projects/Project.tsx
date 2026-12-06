@@ -51,8 +51,6 @@ export function Project({ project }: Props) {
       >
         {project.video ? (
           <video
-            width="140"
-            height="140"
             autoPlay
             muted
             loop
@@ -60,10 +58,12 @@ export function Project({ project }: Props) {
             preload="metadata"
             aria-label={t(project.title)}
             style={{
-              width: "140px",
-              height: "140px",
+              width: "min(100%, 800px)",
+              aspectRatio: "16 / 9",
+              height: "auto",
               display: "block",
-              objectFit: "cover",
+              objectFit: "contain",
+              backgroundColor: "#111",
               borderRadius: "4px",
             }}
           >
