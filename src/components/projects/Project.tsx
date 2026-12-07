@@ -1,4 +1,5 @@
 import { Tooltip } from "@mui/material";
+import { VolumeX } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TypeProject } from "../../types/app";
@@ -32,44 +33,108 @@ export function Project({ project }: Props) {
     window.setTimeout(() => setCopyStatus(null), 2000);
   };
 
+  const projectDetails = (
+    <CardContent sx={{ width: "100%", boxSizing: "border-box" }}>
+      <Typography gutterBottom variant="h5" component="h3">
+        {t(project.title)}
+      </Typography>
+      <Typography variant="body2" color="text.secondary">
+        {t(project.description)}
+      </Typography>
+    </CardContent>
+  );
+
   return (
     <Card
       sx={{
         backgroundColor: "background.b2",
       }}
     >
-      <CardActionArea
-        component="a"
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: "flex",
-          padding: "40px",
-          flexDirection: "column",
-        }}
-      >
-        {project.video ? (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={t(project.title)}
-            style={{
-              width: "min(100%, 800px)",
-              aspectRatio: "16 / 9",
-              height: "auto",
-              display: "block",
-              objectFit: "contain",
-              backgroundColor: "#111",
-              borderRadius: "4px",
-            }}
-          >
-            <source src={project.video} type="video/mp4" />
-          </video>
-        ) : (
+      {project.video ? (
+        <div
+          style={{
+            display: "flex",
+            padding: "40px",
+            alignItems: "center",
+            flexDirection: "column",
+          }}
+        >
+          <div style={{ width: "min(100%, 800px)", position: "relative" }}>
+            <video
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={t(project.title)}
+              style={{
+                width: "100%",
+                aspectRatio: "16 / 9",
+                height: "auto",
+                display: "block",
+                objectFit: "contain",
+                backgroundColor: "#111",
+                borderRadius: "4px",
+              }}
+            >
+              <source src={project.video} type="video/mp4" />
+            </video>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t("project.open")} ${t(project.title)}`}
+              style={{
+                inset: "0 0 48px",
+                zIndex: 2,
+                position: "absolute",
+                cursor: "pointer",
+              }}
+            />
+            <Tooltip title={t("project.audio_unavailable")} arrow>
+              <span
+                aria-label={t("project.audio_unavailable")}
+                role="img"
+                tabIndex={0}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }}
+                style={{
+                  top: "12px",
+                  right: "12px",
+                  width: "32px",
+                  height: "32px",
+                  zIndex: 3,
+                  display: "flex",
+                  position: "absolute",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#fff",
+                  background: "rgba(0, 0, 0, 0.72)",
+                  borderRadius: "50%",
+                  cursor: "help",
+                }}
+              >
+                <VolumeX size={18} aria-hidden="true" />
+              </span>
+            </Tooltip>
+          </div>
+          {projectDetails}
+        </div>
+      ) : (
+        <CardActionArea
+          component="a"
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "flex",
+            padding: "40px",
+            flexDirection: "column",
+          }}
+        >
           <CardMedia
             alt={t(project.title)}
             width="140"
@@ -77,16 +142,9 @@ export function Project({ project }: Props) {
             height="140"
             component="img"
           />
-        )}
-        <CardContent>
-          <Typography gutterBottom variant="h5" component="h3">
-            {t(project.title)}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t(project.description)}
-          </Typography>
-        </CardContent>
-      </CardActionArea>
+          {projectDetails}
+        </CardActionArea>
+      )}
       <CardActions>
         <Tooltip title={t("project.share_info")} arrow>
           <div
