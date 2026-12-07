@@ -25,7 +25,8 @@
     "open": "Abrir",
     "share_info": "Clique para copiar o link",
     "open_info": "Clique para acessar o projeto",
-    "audio_unavailable": "Áudio não disponível"
+    "audio_unavailable": "Áudio não disponível",
+    "video_progress": "Progresso do vídeo"
   },
   "task_manager": {
     "title": "Task Manager",

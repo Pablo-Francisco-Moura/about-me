@@ -1,4 +1,4 @@
-import { Tooltip } from "@mui/material";
+import { LinearProgress, Tooltip } from "@mui/material";
 import { VolumeX } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,6 +21,15 @@ export function Project({ project }: Props) {
   const [copyStatus, setCopyStatus] = useState<"success" | "error" | null>(
     null,
   );
+  const [videoProgress, setVideoProgress] = useState(0);
+
+  const updateVideoProgress = (video: HTMLVideoElement) => {
+    setVideoProgress(
+      Number.isFinite(video.duration) && video.duration > 0
+        ? (video.currentTime / video.duration) * 100
+        : 0,
+    );
+  };
 
   const handleCopy = async () => {
     try {
@@ -59,67 +68,88 @@ export function Project({ project }: Props) {
             flexDirection: "column",
           }}
         >
-          <div style={{ width: "min(100%, 800px)", position: "relative" }}>
-            <video
-              controls
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label={t(project.title)}
-              style={{
-                width: "100%",
-                aspectRatio: "16 / 9",
-                height: "auto",
-                display: "block",
-                objectFit: "contain",
-                backgroundColor: "#111",
-                borderRadius: "4px",
-              }}
-            >
-              <source src={project.video} type="video/mp4" />
-            </video>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t("project.open")} ${t(project.title)}`}
-              style={{
-                inset: "0 0 48px",
-                zIndex: 2,
-                position: "absolute",
-                cursor: "pointer",
-              }}
-            />
-            <Tooltip title={t("project.audio_unavailable")} arrow>
-              <span
-                aria-label={t("project.audio_unavailable")}
-                role="img"
-                tabIndex={0}
-                onClick={(event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                }}
+          <div style={{ width: "min(100%, 800px)" }}>
+            <div style={{ position: "relative" }}>
+              <video
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={t(project.title)}
+                onLoadedMetadata={(event) =>
+                  updateVideoProgress(event.currentTarget)
+                }
+                onTimeUpdate={(event) => updateVideoProgress(event.currentTarget)}
                 style={{
-                  top: "12px",
-                  right: "12px",
-                  width: "32px",
-                  height: "32px",
-                  zIndex: 3,
-                  display: "flex",
-                  position: "absolute",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#fff",
-                  background: "rgba(0, 0, 0, 0.72)",
-                  borderRadius: "50%",
-                  cursor: "help",
+                  width: "100%",
+                  aspectRatio: "16 / 9",
+                  height: "auto",
+                  display: "block",
+                  objectFit: "contain",
+                  backgroundColor: "#111",
+                  borderRadius: "4px",
                 }}
               >
-                <VolumeX size={18} aria-hidden="true" />
-              </span>
-            </Tooltip>
+                <source src={project.video} type="video/mp4" />
+              </video>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${t("project.open")} ${t(project.title)}`}
+                style={{
+                  inset: "0 0 48px",
+                  zIndex: 2,
+                  position: "absolute",
+                  cursor: "pointer",
+                }}
+              />
+              <Tooltip title={t("project.audio_unavailable")} arrow>
+                <span
+                  aria-label={t("project.audio_unavailable")}
+                  role="img"
+                  tabIndex={0}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                  }}
+                  style={{
+                    top: "12px",
+                    right: "12px",
+                    width: "32px",
+                    height: "32px",
+                    zIndex: 3,
+                    display: "flex",
+                    position: "absolute",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#fff",
+                    background: "rgba(0, 0, 0, 0.72)",
+                    borderRadius: "50%",
+                    cursor: "help",
+                  }}
+                >
+                  <VolumeX size={18} aria-hidden="true" />
+                </span>
+              </Tooltip>
+            </div>
+            <LinearProgress
+              aria-label={t("project.video_progress")}
+              variant="determinate"
+              value={videoProgress}
+              sx={{
+                width: "96%",
+                mx: "auto",
+                height: 4,
+                backgroundColor: "rgba(255, 255, 255, 0.28)",
+                "& .MuiLinearProgress-bar": {
+                  backgroundColor: "#4b5fff",
+                  transition: "none",
+                },
+              }}
+            />
           </div>
           {projectDetails}
         </div>
