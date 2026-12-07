@@ -6,6 +6,7 @@ export function Style() {
             }
 
             #main-layout {
+                --header-height: min(30vh, 350px);
                 height: 100vh;
                 width: 100vw;
                 min-width: 100vw;
@@ -55,7 +56,8 @@ export function Style() {
                 top: 0;
                 left: 0;
                 right: 0;
-                min-height: 350px;
+                height: var(--header-height);
+                min-height: 0;
                 overflow: hidden;
                 border-bottom: 1px solid #1d2628;
                 z-index: 100;
@@ -118,6 +120,7 @@ export function Style() {
             .header-background .slick-arrow {
                 opacity: 0;
                 visibility: hidden;
+                top: calc(50% - 4px) !important;
                 left: 16px !important;
                 right: auto !important;
                 transform: none !important;
@@ -164,7 +167,7 @@ export function Style() {
                 position: relative;
                 z-index: 2;
                 margin: 0 auto;
-                height: 350px;
+                height: calc(var(--header-height) - 12px);
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
@@ -209,7 +212,7 @@ export function Style() {
             }
 
             .content {
-                padding-top: 140px;
+                padding-top: 0;
                 display: flex;
                 flex-direction: column;
             }
@@ -219,7 +222,7 @@ export function Style() {
             }
 
             .hero {
-                height: 250px;
+                height: calc(var(--header-height) - 20px);
                 display: flex;
                 justify-content: center;
                 align-items: center;

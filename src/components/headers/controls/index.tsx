@@ -6,9 +6,10 @@ export function Controls() {
   return (
     <div
       style={{
-        top: "12px",
+        top: "0px",
         gap: "8px",
         right: "24px",
+        zIndex: 3,
         display: "flex",
         position: "absolute",
         alignItems: "center",

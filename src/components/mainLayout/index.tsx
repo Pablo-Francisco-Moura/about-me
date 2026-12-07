@@ -117,7 +117,7 @@ export default function MainLayout() {
           className="section-navigation"
           aria-label={t("navigation.sections")}
           style={{
-            top: hidden ? 8 : 363,
+            top: hidden ? 8 : "calc(var(--header-height) + 8px)",
             zIndex: 90,
             width: "fit-content",
             minWidth: "min(720px, calc(100% - 32px))",
