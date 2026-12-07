@@ -5,8 +5,8 @@ export function Profile() {
     <section
       style={{
         display: "flex",
-        minWidth: "150px",
-        maxWidth: "150px",
+        minWidth: "clamp(64px, calc(30vh - 92px), 150px)",
+        maxWidth: "clamp(64px, calc(30vh - 92px), 150px)",
         position: "relative",
         textAlign: "center",
         alignItems: "center",
@@ -17,8 +17,8 @@ export function Profile() {
         src={profileImage}
         alt="Pablo Francisco Moura"
         style={{
-          width: 150,
-          height: 150,
+          width: "clamp(64px, calc(30vh - 92px), 150px)",
+          height: "clamp(64px, calc(30vh - 92px), 150px)",
           margin: "0 auto",
           zIndex: 1,
           display: "block",

@@ -62,9 +62,9 @@ export const animationSx = (animation: {
     { width: animation.width, height: animation.height },
   ),
   opacity: animation.opacity,
-  borderRadius: animation.borderRadius,
+  borderRadius: `${animation.borderRadius}px`,
   pointerEvents: "none",
-  transition: `all ${TERMINAL_TIMINGS.minimizeAnimationDuration}ms cubic-bezier(0.2, 0.8, 0.2, 1.1)`,
+  transition: `all ${TERMINAL_TIMINGS.minimizeAnimationDuration}ms cubic-bezier(0.4, 0, 0.2, 1)`,
 });
 
 export const minimizedSx = (position: { x: number; y: number }) => ({

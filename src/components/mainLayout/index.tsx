@@ -9,9 +9,15 @@ import { Contacts } from "../Contacts";
 import { Copyright } from "../Copyright";
 import { Trajectory } from "../Trajectory";
 import { Description } from "../Description";
-import { useMediaQuery, useTheme } from "@mui/material";
+import { Tooltip, useMediaQuery, useTheme } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  BriefcaseBusiness,
+  Code2,
+  FolderKanban,
+  Mail,
+} from "lucide-react";
 
 export default function MainLayout() {
   const mainLayoutRef = useRef<HTMLDivElement | null>(null);
@@ -20,12 +26,27 @@ export default function MainLayout() {
   const { t } = useTranslation();
 
   const [hidden, setHidden] = useState(false);
+  const [compactNavigation, setCompactNavigation] = useState(false);
   const [activeSection, setActiveSection] = useState(() => {
     const hash = window.location.hash.slice(1);
     return ["skills", "projects", "trajectory", "contacts"].includes(hash)
       ? hash
       : "skills";
   });
+  const navigationItems = [
+    { target: "skills", label: t("skills.title"), Icon: Code2 },
+    { target: "projects", label: t("projects.title"), Icon: FolderKanban },
+    {
+      target: "trajectory",
+      label: t("trajectory.title"),
+      Icon: BriefcaseBusiness,
+    },
+    {
+      target: "contacts",
+      label: t("navigation.contacts"),
+      Icon: Mail,
+    },
+  ];
 
   useEffect(() => {
     const element = mainLayoutRef.current;
@@ -35,6 +56,8 @@ export default function MainLayout() {
 
     const onScroll = () => {
       const current = element.scrollTop;
+      setCompactNavigation(current > 24);
+
       if (current > previous && current > 150) {
         setHidden(true);
       } else {
@@ -117,19 +140,38 @@ export default function MainLayout() {
           className="section-navigation"
           aria-label={t("navigation.sections")}
           style={{
-            top: hidden ? 8 : 363,
+            top: compactNavigation
+              ? "50%"
+              : hidden
+                ? 8
+                : "calc(var(--header-height) + 8px)",
+            left: compactNavigation ? (isMobile ? "0px" : "16px") : undefined,
             zIndex: 90,
-            width: "fit-content",
-            minWidth: "min(720px, calc(100% - 32px))",
-            maxWidth: "calc(100% - 32px)",
-            margin: "auto 16px",
-            padding: "6px",
+            width: compactNavigation
+              ? isMobile
+                ? "36px"
+                : "48px"
+              : "fit-content",
+            minWidth: compactNavigation ? 0 : undefined,
+            maxWidth: compactNavigation ? "none" : "calc(100% - 32px)",
+            maxHeight: compactNavigation ? "min(70vh, 360px)" : undefined,
+            margin: compactNavigation ? 0 : "auto 16px",
+            padding: compactNavigation
+              ? isMobile
+                ? "4px 2px"
+                : "6px 4px"
+              : "6px",
             display: "flex",
-            position: "sticky",
+            position: compactNavigation ? "fixed" : "sticky",
             boxSizing: "border-box",
             flexWrap: "nowrap",
+            flexDirection: compactNavigation ? "column" : "row",
             justifyContent: "center",
-            gap: "4px",
+            alignItems: "center",
+            gap: compactNavigation ? "4px" : "4px",
+            transform: compactNavigation ? "translateY(-50%)" : "none",
+            overflowY: compactNavigation ? "auto" : "visible",
+            overflowX: "hidden",
             backgroundColor:
               theme.palette.mode === "dark"
                 ? "rgba(24, 24, 24, 0.92)"
@@ -138,41 +180,61 @@ export default function MainLayout() {
             borderRadius: "8px",
             boxShadow: "0 8px 24px rgba(0, 0, 0, 0.18)",
             backdropFilter: "blur(12px)",
+            transition:
+              "left 180ms ease, top 180ms ease, transform 180ms ease, background-color 180ms ease, width 180ms ease",
           }}
         >
-          {[
-            ["skills", t("skills.title")],
-            ["projects", t("projects.title")],
-            ["trajectory", t("trajectory.title")],
-            ["contacts", t("navigation.contacts")],
-          ].map(([target, label]) => (
-            <a
+          {navigationItems.map(({ target, label, Icon }) => (
+            <Tooltip
               key={target}
-              href={`#${target}`}
-              aria-current={target === activeSection ? "location" : undefined}
-              onClick={() => setActiveSection(target)}
-              style={{
-                color:
-                  target === activeSection
-                    ? theme.palette.primary.contrastText
-                    : theme.palette.text.primary,
-                fontSize: "13px",
-                lineHeight: 1,
-                padding: "9px 10px",
-                whiteSpace: "nowrap",
-                borderRadius: "6px",
-                backgroundColor:
-                  target === activeSection
-                    ? theme.palette.primary.main
-                    : "transparent",
-                transition:
-                  "background-color 180ms ease, color 180ms ease, transform 180ms ease",
-                opacity: 1,
-                textDecoration: "none",
-              }}
+              title={compactNavigation ? label : ""}
+              placement="right"
+              arrow
             >
-              {label}
-            </a>
+              <a
+                href={`#${target}`}
+                aria-label={label}
+                aria-current={target === activeSection ? "location" : undefined}
+                onClick={() => setActiveSection(target)}
+                style={{
+                  width: compactNavigation
+                    ? isMobile
+                      ? "32px"
+                      : "40px"
+                    : "78px",
+                  height: compactNavigation
+                    ? isMobile
+                      ? "32px"
+                      : "40px"
+                    : "56px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexDirection: compactNavigation ? "row" : "column",
+                  gap: compactNavigation ? 0 : "4px",
+                  color:
+                    target === activeSection
+                      ? theme.palette.primary.contrastText
+                      : theme.palette.text.primary,
+                  fontSize: compactNavigation ? "13px" : "12px",
+                  lineHeight: 1.1,
+                  padding: compactNavigation ? 0 : "6px 8px",
+                  whiteSpace: "nowrap",
+                  borderRadius: "6px",
+                  backgroundColor:
+                    target === activeSection
+                      ? theme.palette.primary.main
+                      : "transparent",
+                  transition:
+                    "background-color 180ms ease, color 180ms ease, transform 180ms ease",
+                  opacity: 1,
+                  textDecoration: "none",
+                }}
+              >
+                <Icon size={compactNavigation ? 18 : 16} aria-hidden="true" />
+                {!compactNavigation && <span>{label}</span>}
+              </a>
+            </Tooltip>
           ))}
         </nav>
 

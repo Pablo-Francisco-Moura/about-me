@@ -1,7 +1,4 @@
 {
-  "alert": {
-    "message": "Este é um portfólio em desenvolvimento. Logo teremos mais novidades!"
-  },
   "description": {
     "role": "Desenvolvedor Full Stack",
     "intro": "Aqui você encontra minhas principais habilidades, projetos e formas de contato."
@@ -22,12 +19,14 @@
     "description": "Conheça meus projetos pessoais."
   },
   "project": {
-    "share": "Compartilhar",
+    "share": "Copiar link",
     "link_copied": "Link copiado!",
     "copy_failed": "Não foi possível copiar o link. Use Abrir para acessar o projeto.",
     "open": "Abrir",
     "share_info": "Clique para copiar o link",
-    "open_info": "Clique para acessar o projeto"
+    "open_info": "Clique para acessar o projeto",
+    "audio_unavailable": "Áudio não disponível",
+    "video_progress": "Progresso do vídeo"
   },
   "task_manager": {
     "title": "Task Manager",
@@ -51,7 +50,7 @@
     "description": "Minha trajetória profissional, formação e principais competências.",
     "summary": {
       "title": "Resumo Profissional",
-      "content": "Desenvolvedor Full Stack com experiência desde 2021 na criação de aplicações web modernas, escaláveis e baseadas em arquiteturas de microsserviços. Construo portais e interfaces de alta performance e responsivas com React.js, Vite, Next.js, TypeScript, JavaScript, HTML5 e CSS3, além de soluções backend com Node.js, Python, .NET e bancos MySQL e PostgreSQL. Tenho experiência com APIs RESTful, WebSockets, testes automatizados, documentação técnica, Design Systems, crawlers e scrapers com Puppeteer, pipelines de dados com IA e LLMs, ambientes AWS e Azure, RabbitMQ, Kafka, CI/CD, Docker, Git e code reviews."
+      "content": "Desenvolvedor Full Stack com experiência desde 2021 em aplicações web e arquiteturas de microsserviços. Atuo no desenvolvimento de interfaces e APIs, bancos relacionais e soluções em nuvem. Minha experiência também inclui automação, testes, documentação técnica, mensageria e integração de IA e LLMs."
     },
     "courses": {
       "title": "Formação",
@@ -68,6 +67,7 @@
     },
     "experience": {
       "title": "Experiência Profissional",
+      "more": "Ver mais atividades",
       "current": {
         "role": "Desenvolvedor Full Stack",
         "period": "05/2026 – Atual",

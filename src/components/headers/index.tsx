@@ -3,7 +3,6 @@ import { Banner } from "./Banner";
 import { Profile } from "./Profile";
 import { BANNERS } from "../../constants/app";
 import { Controls } from "./controls";
-import { AlertMessage } from "../Alert";
 import { useRef, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -57,7 +56,7 @@ export function Header({ hidden }: Props) {
         style={{
           width: "100%",
           zIndex: 5,
-          bottom: "16px",
+          bottom: "4px",
           display: "flex",
           position: "absolute",
           justifyContent: "center",
@@ -103,7 +102,7 @@ export function Header({ hidden }: Props) {
     <motion.header
       className="header"
       animate={{
-        y: hidden ? -363 : 0,
+        y: hidden ? "-100%" : 0,
         opacity: hidden ? 0 : 1,
       }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -131,7 +130,7 @@ export function Header({ hidden }: Props) {
       <div
         style={{
           left: "50%",
-          bottom: "16px",
+          bottom: "4px",
           zIndex: 5,
           gap: "8px",
           display: "flex",
@@ -173,7 +172,7 @@ export function Header({ hidden }: Props) {
       >
         <div
           style={{
-            bottom: "12px",
+            bottom: "16px",
             right: "12px",
             color: "#f5f5f5",
             zIndex: 3,
@@ -189,8 +188,6 @@ export function Header({ hidden }: Props) {
         </div>
 
         <Controls />
-
-        <AlertMessage />
 
         <Profile />
       </div>
