@@ -18,7 +18,7 @@ export function Projects() {
         padding: "12px",
         maxWidth: "1000px",
         position: "relative",
-        borderRadius: "10px",
+        borderRadius: "8px",
         backgroundColor: theme.palette.background.b1,
       }}
     >
@@ -39,14 +39,20 @@ export function Projects() {
           style={{
             gap: "20px",
             width: "100%",
-            display: "flex",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
             maxWidth: "100%",
-            flexWrap: "wrap",
             overflow: "hidden",
           }}
         >
           {PROJECTS.map((project, idx) => (
-            <div key={project.title + idx} style={{ width: "100%" }}>
+            <div
+              key={project.title + idx}
+              style={{
+                minWidth: 0,
+                gridColumn: project.video ? "1 / -1" : "auto",
+              }}
+            >
               <Project project={project} />
             </div>
           ))}

@@ -121,7 +121,7 @@ export const TERMINAL_TIMINGS = {
 
   waitNavigationAfterClosingTerminal: 500, // Performs the navigation 350 ms after closing the terminal.
 
-  minimizeAnimationDuration: 1000, // Duration of the minimize animation in 1s.
+  minimizeAnimationDuration: 500,
 } as const;
 
 export const MINIMIZE_ANIMATION: TypeMinimizeAnimation = {
@@ -134,8 +134,8 @@ export const MINIMIZE_ANIMATION: TypeMinimizeAnimation = {
 } as const;
 
 export const MINIMIZED_POSITION: TypeMinimizedPosition = {
-  x: 24,
-  y: typeof window !== "undefined" ? window.innerHeight / 2 : 24,
+  x: 28,
+  y: 100,
 } as const;
 
 export const TITLE_BAR_SX = {

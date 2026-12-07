@@ -19,7 +19,7 @@
     "description": "Check out my personal projects."
   },
   "project": {
-    "share": "Share",
+    "share": "Copy link",
     "link_copied": "Link copied!",
     "copy_failed": "Couldn't copy the link. Use Open to access the project.",
     "open": "Open",

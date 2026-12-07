@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
-import Typography from "@mui/material/Typography";
+import { Typography, useTheme } from "@mui/material";
 
 export function Description() {
   const { t } = useTranslation();
+  const theme = useTheme();
 
   return (
     <section
@@ -12,7 +13,11 @@ export function Description() {
         textAlign: "center",
       }}
     >
-      <Typography component="h1" variant="h4" sx={{ mb: 0.5 }}>
+      <Typography
+        component="h1"
+        variant="h4"
+        sx={{ mb: 0.5, fontWeight: 800, color: theme.palette.primary.main }}
+      >
         Pablo Francisco Moura
       </Typography>
       <Typography component="p" variant="subtitle1">

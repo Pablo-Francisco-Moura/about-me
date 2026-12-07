@@ -6,7 +6,6 @@ import {
   MINIMIZED_POSITION,
   TERMINAL_TIMINGS,
 } from "../../constants/terminal";
-import type { TypeMinimizedTransitionOrigin } from "../../types/terminal";
 
 type Direction = "se" | "sw" | "ne" | "nw";
 type Position = { x: number; y: number };
@@ -21,8 +20,6 @@ export function useTerminalWindow(isOpen: boolean) {
     useState(MINIMIZE_ANIMATION);
   const [minimizedPosition, setMinimizedPosition] =
     useState(MINIMIZED_POSITION);
-  const [minimizedTransitionOrigin, setMinimizedTransitionOrigin] =
-    useState<TypeMinimizedTransitionOrigin>(null);
   const dragRef = useRef<{ offsetX: number; offsetY: number } | null>(null);
   const minimizedDragRef = useRef<{ offsetX: number; offsetY: number } | null>(
     null,
@@ -150,16 +147,29 @@ export function useTerminalWindow(isOpen: boolean) {
     resizeRef.current = null;
   };
   const handleMinimize = () => {
-    const x = position.x + size.width / 2;
-    const y = position.y + size.height / 2;
-    setMinimizedTransitionOrigin({ x, y });
-    setMinimizedPosition({ x, y });
+    const dialogRect = document
+      .querySelector<HTMLElement>(".MuiDialog-paper")
+      ?.getBoundingClientRect();
+    const x = dialogRect?.left ?? position.x;
+    const y = dialogRect?.top ?? position.y;
+    const width = dialogRect?.width ?? size.width;
+    const height = dialogRect?.height ?? size.height;
+    const isCompactMobile = window.innerWidth <= 500;
+    const railHeight = isCompactMobile ? 150 : 186;
+    const targetPosition = {
+      x: isCompactMobile ? 28 : 40,
+      y: Math.max(
+        64,
+        window.innerHeight / 2 - railHeight / 2 - 36,
+      ),
+    };
+    setMinimizedPosition(targetPosition);
     setMinimizeAnimation({
       x,
       y,
-      width: size.width,
-      height: size.height,
-      borderRadius: 24,
+      width,
+      height,
+      borderRadius: 12,
       opacity: 1,
     });
     setIsMinimized(true);
@@ -168,15 +178,14 @@ export function useTerminalWindow(isOpen: boolean) {
     resizeRef.current = null;
     window.setTimeout(() => {
       setMinimizeAnimation({
-        x: 24,
-        y: window.innerHeight / 2,
+        x: targetPosition.x - 28,
+        y: targetPosition.y - 28,
         width: 56,
         height: 56,
         borderRadius: 999,
         opacity: 1,
       });
-      setMinimizedPosition({ x: 24, y: window.innerHeight / 2 });
-      setMinimizedTransitionOrigin(null);
+      setMinimizedPosition(targetPosition);
     }, 16);
     window.setTimeout(
       () => setIsMinimizing(false),
@@ -237,7 +246,6 @@ export function useTerminalWindow(isOpen: boolean) {
     isMinimizing,
     minimizeAnimation,
     minimizedPosition,
-    minimizedTransitionOrigin,
     handleDragStart,
     handleResizeStart,
     handleToggleDetached,

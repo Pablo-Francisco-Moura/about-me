@@ -6,7 +6,7 @@ export function Style() {
             }
 
             #main-layout {
-                --header-height: min(30vh, 350px);
+                --header-height: min(25vh, 350px);
                 height: 100vh;
                 width: 100vw;
                 min-width: 100vw;

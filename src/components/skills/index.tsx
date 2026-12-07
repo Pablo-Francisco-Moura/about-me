@@ -63,23 +63,30 @@ export function Skills() {
           flex: 0 0 auto;
           align-items: center;
           margin: 0;
-          padding: 12px 0;
+          padding: 8px 0;
           list-style: none;
         }
 
         .skills-marquee__item {
           display: flex;
           flex: 0 0 auto;
+          width: 96px;
+          height: 76px;
           align-items: center;
-          gap: 10px;
-          padding: 0 20px;
+          justify-content: center;
+          flex-direction: column;
+          gap: 6px;
+          padding: 6px;
+          box-sizing: border-box;
           border-right: 1px solid rgba(127, 127, 127, 0.35);
-          white-space: nowrap;
+          text-align: center;
+          font-size: 13px;
+          line-height: 1.2;
         }
 
         .skills-marquee__item img {
-          width: 30px;
-          height: 30px;
+          width: 26px;
+          height: 26px;
           object-fit: contain;
         }
 

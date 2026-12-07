@@ -19,7 +19,7 @@
     "description": "Conheça meus projetos pessoais."
   },
   "project": {
-    "share": "Compartilhar",
+    "share": "Copiar link",
     "link_copied": "Link copiado!",
     "copy_failed": "Não foi possível copiar o link. Use Abrir para acessar o projeto.",
     "open": "Abrir",

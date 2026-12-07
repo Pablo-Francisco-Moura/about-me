@@ -43,11 +43,22 @@ export function Project({ project }: Props) {
   };
 
   const projectDetails = (
-    <CardContent sx={{ width: "100%", boxSizing: "border-box" }}>
-      <Typography gutterBottom variant="h5" component="h3">
+    <CardContent
+      sx={{ width: "100%", boxSizing: "border-box", pb: 1.5 }}
+    >
+      <Typography
+        gutterBottom
+        variant="h5"
+        component="h3"
+        sx={project.video ? undefined : { minHeight: "2.67em" }}
+      >
         {t(project.title)}
       </Typography>
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        color="text.secondary"
+        sx={project.video ? undefined : { minHeight: "4.3em" }}
+      >
         {t(project.description)}
       </Typography>
     </CardContent>
@@ -63,7 +74,8 @@ export function Project({ project }: Props) {
         <div
           style={{
             display: "flex",
-            padding: "40px",
+            padding: "40px 40px 0",
+            boxSizing: "border-box",
             alignItems: "center",
             flexDirection: "column",
           }}
@@ -81,7 +93,9 @@ export function Project({ project }: Props) {
                 onLoadedMetadata={(event) =>
                   updateVideoProgress(event.currentTarget)
                 }
-                onTimeUpdate={(event) => updateVideoProgress(event.currentTarget)}
+                onTimeUpdate={(event) =>
+                  updateVideoProgress(event.currentTarget)
+                }
                 style={{
                   width: "100%",
                   aspectRatio: "16 / 9",
@@ -161,21 +175,30 @@ export function Project({ project }: Props) {
           rel="noopener noreferrer"
           style={{
             display: "flex",
-            padding: "40px",
+            padding: "16px 16px 0",
+            boxSizing: "border-box",
+            alignItems: "stretch",
             flexDirection: "column",
           }}
         >
           <CardMedia
             alt={t(project.title)}
-            width="140"
             image={project.image}
-            height="140"
             component="img"
+            style={{
+              width: "100%",
+              aspectRatio: "16 / 9",
+              height: "auto",
+              objectFit: "cover",
+              borderRadius: "4px",
+            }}
           />
           {projectDetails}
         </CardActionArea>
       )}
-      <CardActions>
+      <CardActions
+        sx={{ width: "100%", boxSizing: "border-box", px: 2, pt: 0, pb: 1 }}
+      >
         <Tooltip title={t("project.share_info")} arrow>
           <div
             style={{
