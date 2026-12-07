@@ -24,7 +24,8 @@
     "copy_failed": "Couldn't copy the link. Use Open to access the project.",
     "open": "Open",
     "share_info": "Click to copy the link",
-    "open_info": "Click to access the project"
+    "open_info": "Click to access the project",
+    "audio_unavailable": "Audio unavailable"
   },
   "task_manager": {
     "title": "Task Manager",

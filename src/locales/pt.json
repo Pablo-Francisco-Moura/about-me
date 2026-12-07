@@ -24,7 +24,8 @@
     "copy_failed": "Não foi possível copiar o link. Use Abrir para acessar o projeto.",
     "open": "Abrir",
     "share_info": "Clique para copiar o link",
-    "open_info": "Clique para acessar o projeto"
+    "open_info": "Clique para acessar o projeto",
+    "audio_unavailable": "Áudio não disponível"
   },
   "task_manager": {
     "title": "Task Manager",
