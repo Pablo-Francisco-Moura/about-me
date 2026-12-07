@@ -50,7 +50,7 @@
     "description": "My professional journey, education, and core competencies.",
     "summary": {
       "title": "Professional Summary",
-      "content": "Full Stack Developer with experience since 2021 building modern, scalable web applications and microservice architectures. I build high-performance responsive portals and interfaces with React.js, Vite, Next.js, TypeScript, JavaScript, HTML5, and CSS3, as well as backend solutions with Node.js, Python, .NET, MySQL, and PostgreSQL. My experience includes RESTful APIs, WebSockets, automated testing, technical documentation, Design Systems, Puppeteer crawlers and scrapers, AI and LLM data pipelines, AWS and Azure, RabbitMQ, Kafka, CI/CD, Docker, Git, and code reviews."
+      "content": "Full Stack Developer with experience since 2021 building web applications and microservice architectures. I work across interfaces and APIs, relational databases, and cloud solutions. My experience also includes automation, testing, technical documentation, messaging, and AI/LLM integration."
     },
     "courses": {
       "title": "Education",
@@ -67,6 +67,7 @@
     },
     "experience": {
       "title": "Professional Experience",
+      "more": "More activities",
       "current": {
         "role": "Full Stack Developer",
         "period": "05/2026 – Present",
