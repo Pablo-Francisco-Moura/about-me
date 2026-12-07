@@ -3,7 +3,6 @@ import { Banner } from "./Banner";
 import { Profile } from "./Profile";
 import { BANNERS } from "../../constants/app";
 import { Controls } from "./controls";
-import { AlertMessage } from "../Alert";
 import { useRef, useState } from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -189,8 +188,6 @@ export function Header({ hidden }: Props) {
         </div>
 
         <Controls />
-
-        <AlertMessage />
 
         <Profile />
       </div>
