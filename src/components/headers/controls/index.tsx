@@ -9,7 +9,7 @@ export function Controls() {
         top: "0px",
         gap: "8px",
         right: "24px",
-        zIndex: 3,
+        zIndex: 1001,
         display: "flex",
         position: "absolute",
         alignItems: "center",
