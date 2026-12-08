@@ -80,15 +80,11 @@ export function Style() {
             }
 
             .header-background .slick-list {
-                cursor: default;
+                cursor: grab;
             }
 
-            .header-background .slick-list.slick-initialized:hover {
-                cursor: default;
-            }
-
-            .header-background .slick-list.slick-dragging,
-            .header-background .slick-track.slick-dragging {
+            .header-background .slick-list:active,
+            .header-background .slick-list:active * {
                 cursor: grabbing;
             }
 
