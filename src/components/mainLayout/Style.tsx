@@ -58,7 +58,7 @@ export function Style() {
                 right: 0;
                 height: var(--header-height);
                 min-height: 0;
-                overflow: hidden;
+                overflow: visible;
                 border-bottom: 1px solid #1d2628;
                 z-index: 100;
                 backdrop-filter: blur(12px);
@@ -69,6 +69,7 @@ export function Style() {
                 inset: 0;
                 z-index: 0;
                 height: 100%;
+                overflow: hidden;
             }
 
             .header-background .slick-slider,
@@ -79,15 +80,11 @@ export function Style() {
             }
 
             .header-background .slick-list {
-                cursor: default;
+                cursor: grab;
             }
 
-            .header-background .slick-list.slick-initialized:hover {
-                cursor: default;
-            }
-
-            .header-background .slick-list.slick-dragging,
-            .header-background .slick-track.slick-dragging {
+            .header-background .slick-list:active,
+            .header-background .slick-list:active * {
                 cursor: grabbing;
             }
 
@@ -165,7 +162,7 @@ export function Style() {
 
             .header-content {
                 position: relative;
-                z-index: 2;
+                z-index: 6;
                 margin: 0 auto;
                 height: calc(var(--header-height) - 12px);
                 display: flex;

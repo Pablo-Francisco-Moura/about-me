@@ -2,10 +2,10 @@ import type { TypeCopyright } from "../types/copyright";
 
 export const COPYRIGHT: TypeCopyright = {
   year: 2025,
-  version: "1.3.0",
+  version: "1.3.1",
   lastName: "Moura",
   firstName: "Pablo",
   developedBy: "Pablo Francisco Moura",
-  lastUpdated: "07/12/2026",
+  lastUpdated: "08/12/2026",
   fullLastName: "Francisco Moura",
 };
